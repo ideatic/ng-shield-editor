@@ -164,6 +164,10 @@ import { ColorPickerComponent } from '../ui/color-picker.component';
 
     .addBtn {
       margin: 5px;
+
+      svg {
+        fill: var(--contrast-color, #000);
+      }
     }
 
     .mat-align {

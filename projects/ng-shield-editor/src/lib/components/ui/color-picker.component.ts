@@ -25,6 +25,7 @@ import { imports } from '../imports';
         class="swatch"
         [class.active]="(color | fn: isSameColor : value()) && !disabled()"
         [class.light]="(color | fn: brightnessByColor) > 200"
+        [class.dark]="(color | fn: brightnessByColor) < 50"
         [style.background]="color"
         (click)="onColorSelected(color)"
       ></div>
@@ -50,6 +51,11 @@ import { imports } from '../imports';
       border-radius: 6px;
       width: 32px;
       height: 32px;
+
+      /* Icono de "ninguno" */
+      svg {
+        fill: var(--contrast-color, #000);
+      }
     }
 
     :host.disabled .swatch {
@@ -58,11 +64,16 @@ import { imports } from '../imports';
     }
 
     .swatch.light {
-      box-shadow: rgb(221, 221, 221) 0 0 0 1px inset;
+      box-shadow: var(--card-dark-color, rgb(221, 221, 221)) 0 0 0 1px inset;
+    }
+
+    /* Contorno para que los colores oscuros se vean sobre un fondo oscuro; sin variables no se pinta */
+    .swatch.dark {
+      box-shadow: color-mix(in srgb, var(--contrast-color, transparent) 30%, transparent) 0 0 0 1px inset;
     }
 
     .swatch.active {
-      border: 2px solid #3666c8;
+      border: 2px solid var(--focus-color, #3666c8);
     }
   `
 })

@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use '@angular/material' as mat;
 
 // Create the theme object (a Sass map containing all of the palettes).
@@ -8,6 +9,19 @@ $app-theme: mat.m2-define-light-theme((
   ),
   density: 0,
 ));
+
+// Colores de la interfaz desde las variables CSS de la aplicación (p. ej., para el tema oscuro). Sin ellas, los valores del tema claro
+@function contrast($alpha) {
+  @return color-mix(in srgb, var(--contrast-color, #000) $alpha, transparent);
+}
+$app-theme: map.deep-merge($app-theme, (_mat-system: (
+  surface: var(--bg-color, white),
+  on-surface: contrast(87%),
+  surface-variant: var(--card-light-color, #f6f6f6),
+  on-surface-variant: contrast(54%),
+  outline: contrast(12%),
+  outline-variant: contrast(38%),
+)));
 
 // Incluir solamente los estilos de los componentes utilizados
 @include mat.all-component-typographies();

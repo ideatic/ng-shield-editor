@@ -151,6 +151,10 @@ import { ColorPickerComponent } from '../ui/color-picker.component';
 
     .addBtn {
       margin: 5px;
+
+      svg {
+        fill: var(--contrast-color, #000);
+      }
     }
 
     .mat-align {
@@ -178,11 +182,16 @@ import { ColorPickerComponent } from '../ui/color-picker.component';
       outline: none;
       border: 2px solid transparent;
       border-radius: 6px;
-      background: #ebf0f6;
+      background: var(--card-light-color, #ebf0f6);
       padding: 5px;
       width: 75px;
       height: 75px;
       text-align: center;
+    }
+
+    /* Iconos sin color propio (ninguno, subir imagen) */
+    .symbol-thumb svg {
+      fill: var(--contrast-color, #000);
     }
 
     .symbol-thumb > img {
@@ -191,7 +200,7 @@ import { ColorPickerComponent } from '../ui/color-picker.component';
     }
 
     .symbol-thumb.active {
-      border: 2px solid #3666c8;
+      border: 2px solid var(--focus-color, #3666c8);
     }
 
     .flex {
