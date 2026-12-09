@@ -81,11 +81,11 @@ import { ColorPickerComponent } from '../ui/color-picker.component';
 })
 export class NgShieldSettingsShapeComponent implements FormValueControl<NgShieldSettings | null> {
   // Deps
-  protected shapeSvc = inject(NgShieldShapeService);
+  protected readonly shapeSvc = inject(NgShieldShapeService);
   private readonly _ngShieldSvc = inject(NgShieldBuilderService);
   private readonly _sanitizer = inject(DomSanitizer);
 
-  // Estado
+  // Bindings
   public readonly value = model<NgShieldSettings | null>(null);
 
   protected onShapeSelected(shapeID: string) {

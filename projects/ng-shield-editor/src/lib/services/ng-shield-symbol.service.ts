@@ -4,7 +4,7 @@ import {ImageToolService} from './image-tool.service';
 
 @Service()
 export class NgShieldSymbolService {
-  private _imageSvc = inject(ImageToolService);
+  private readonly _imageSvc = inject(ImageToolService);
 
   public autoResizeImages: number | false = 1000; // Resize input files to 1000px to avoid performance bottlenecks
   public allowSymbolUpload = true;

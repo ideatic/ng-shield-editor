@@ -108,7 +108,7 @@ export class NgShieldSettingsPatternComponent implements FormValueControl<NgShie
   private readonly _ngShieldSvc = inject(NgShieldBuilderService);
   private readonly _sanitizer = inject(DomSanitizer);
 
-  // Estado
+  // Bindings
   public readonly value = model<NgShieldSettings | null>(null);
 
   protected onPatternSelected(patternID: string): void {

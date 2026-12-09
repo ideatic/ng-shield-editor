@@ -81,6 +81,7 @@ import { imports } from '../imports';
   `
 })
 export class ColorPickerComponent implements FormValueControl<string | null> {
+  // Bindings
   public readonly allowNullSelection = input(false);
 
   public readonly value = model<string | null>(null);

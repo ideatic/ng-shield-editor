@@ -21,14 +21,13 @@ import { NgShieldBuilderService } from '../services/ng-shield-builder.service';
   `
 })
 export class NgShieldEditorPreviewComponent {
-  // Deps
-  private _host = inject(ElementRef<HTMLElement>).nativeElement;
-  private _generatorSvc = inject(NgShieldBuilderService);
-
   // Bindings
   public readonly settings = input<NgShieldSettings>();
 
   constructor() {
-    effect(() => (this._host.innerHTML = this._generatorSvc.generateSVG(this.settings())));
+    const host = inject(ElementRef<HTMLElement>).nativeElement;
+    const generatorSvc = inject(NgShieldBuilderService);
+
+    effect(() => (host.innerHTML = generatorSvc.generateSVG(this.settings())));
   }
 }

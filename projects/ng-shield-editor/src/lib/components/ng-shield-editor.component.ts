@@ -37,7 +37,7 @@ import { NgShieldEditorSettingsComponent } from './ng-shield-editor-settings.com
 })
 export class NgShieldEditorComponent {
   // Deps
-  private _ngShieldSvc = inject(NgShieldBuilderService);
+  private readonly _ngShieldSvc = inject(NgShieldBuilderService);
 
   // Bindings
   @Input() public settings: NgShieldSettings = JSON.parse(JSON.stringify(this._ngShieldSvc.defaultSettings)); // Crear copia para no editar la instancia original

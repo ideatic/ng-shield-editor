@@ -3,7 +3,7 @@ import {inject, Service, DOCUMENT} from "@angular/core";
 
 @Service()
 export class ImageToolService {
-  private _document = inject(DOCUMENT);
+  private readonly _document = inject(DOCUMENT);
 
   public svgToDataUri(svg: string): string {
     return `data:image/svg+xml;base64,${btoa(svg.replace(/[\u00A0-\uFFFF]/g, c => `&#${c.charCodeAt(0)};`))}`; // https://stackoverflow.com/a/33140101/528065

@@ -12,11 +12,11 @@ import {escapeXML} from './libs/xml';
 @Service()
 export class NgShieldBuilderService {
   // Deps
-  private _shapeSvc = inject(NgShieldShapeService);
-  private _patternSvc = inject(NgShieldPatternService);
-  private _symbolSvc = inject(NgShieldSymbolService);
-  private _textSvc = inject(NgShieldTextService);
-  private _imageSvc = inject(ImageToolService);
+  private readonly _shapeSvc = inject(NgShieldShapeService);
+  private readonly _patternSvc = inject(NgShieldPatternService);
+  private readonly _symbolSvc = inject(NgShieldSymbolService);
+  private readonly _textSvc = inject(NgShieldTextService);
+  private readonly _imageSvc = inject(ImageToolService);
 
   // State
   public readonly defaultSettings: NgShieldSettings = {

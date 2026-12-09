@@ -40,5 +40,6 @@ import { NgShieldSettingsTextComponent } from './settings/ng-shield-settings-tex
   `
 })
 export class NgShieldEditorSettingsComponent implements FormValueControl<NgShieldSettings | null> {
+  // Bindings
   public readonly value = model<NgShieldSettings | null>(null);
 }

@@ -209,8 +209,10 @@ export class NgShieldSettingsTextComponent implements FormValueControl<NgShieldS
   protected readonly textSvc = inject(NgShieldTextService);
   private readonly _document = inject(DOCUMENT);
 
-  // Estado
+  // Bindings
   public readonly value = model<NgShieldSettings | null>(null);
+
+  // Estado
   protected selectedText: NgShieldSettingsText = this.textSvc.defaultSettings;
 
   constructor() {
