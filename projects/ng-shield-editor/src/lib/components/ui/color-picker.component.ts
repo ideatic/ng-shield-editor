@@ -1,9 +1,12 @@
-import { Component, HostBinding, input, model } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { imports } from '../imports';
 
 @Component({
   selector: 'color-picker',
+  host: {
+    '[class.disabled]': 'disabled()'
+  },
   imports: [imports],
   template: `
     @if (allowNullSelection()) {
@@ -82,11 +85,6 @@ export class ColorPickerComponent implements FormValueControl<string | null> {
 
   public readonly value = model<string | null>(null);
   public readonly disabled = model<boolean>(false);
-
-  @HostBinding('class.disabled')
-  protected get isDisabledHostClass(): boolean {
-    return this.disabled();
-  }
 
   protected readonly colorPalette = ColorPickerComponent.palette;
 
