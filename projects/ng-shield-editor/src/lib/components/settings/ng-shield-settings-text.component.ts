@@ -259,10 +259,6 @@ export class NgShieldSettingsTextComponent implements FormValueControl<NgShieldS
     this.onChange();
   }
 
-  protected isSameFont(fontA, fontB): boolean {
-    return fontA && fontB && fontA.name == fontB.name;
-  }
-
   protected originalOrder() {
     return 0;
   }
