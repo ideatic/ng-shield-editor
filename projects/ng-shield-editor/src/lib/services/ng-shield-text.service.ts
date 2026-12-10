@@ -1,13 +1,13 @@
 /// <reference path="./fonts/fonts.d.ts" />
 import { Service } from '@angular/core';
 import type { NgShieldSettingsText } from '../ng-shield-settings';
-import bungee from './fonts/bungee.ttf';
-import jura from './fonts/jura.ttf';
-import lobster from './fonts/lobster.ttf';
-import luckiestGuy from './fonts/luckiest-guy.ttf';
-import novaFlat from './fonts/nova-flat.ttf';
-import openSans from './fonts/open-sans.ttf';
-import overpass from './fonts/overpass.ttf';
+import bungee from './fonts/bungee.ttf' with { loader: 'binary' };
+import jura from './fonts/jura.ttf' with { loader: 'binary' };
+import lobster from './fonts/lobster.ttf' with { loader: 'binary' };
+import luckiestGuy from './fonts/luckiest-guy.ttf' with { loader: 'binary' };
+import novaFlat from './fonts/nova-flat.ttf' with { loader: 'binary' };
+import openSans from './fonts/open-sans.ttf' with { loader: 'binary' };
+import overpass from './fonts/overpass.ttf' with { loader: 'binary' };
 
 interface FontFamilyOption {
   name: string;
